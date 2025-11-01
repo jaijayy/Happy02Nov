@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Happy Birthday</title>
+    <link rel="preload" href="assets/css/styles.css" as="style" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body data-target-time="2025-11-02T00:00:00">
+    <!-- Gate -->
+    <section id="gate" class="h-hero">
+      <div class="container">
+        <div class="card hero-wrap">
+          <canvas id="heartsCanvas" class="hearts" aria-hidden="true"></canvas>
+          <div style="display: grid; gap: 16px; grid-template-columns: 1fr">
+            <div class="photo-hero" aria-hidden="true">
+              <picture>
+                <source srcset="assets/img/cover.webp" type="image/webp" />
+                <img src="assets/img/cover.jpg" alt="Foto sampul ulang tahun" loading="eager" decoding="async" />
+              </picture>
+            </div>
+            <div style="text-align: center; padding: 8px 0 4px">
+              <h1 class="heading">Happy Birthday, <span id="heroName">Ceceee!!</span>! 🎉</h1>
+              <p style="opacity: 0.9; margin: 0 0 16px; font-size: 18px; font-weight: 500">Semoga harimu secantik tata surya yang sempurna dan selunak tanah liat yang mudah dibentuk ✨</p>
+              <button id="openBtn" class="btn" aria-haspopup="dialog" aria-controls="verifyModal">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1-7.07 2.93A10 10 0 0 1 12 2m1 5h-2v6h6v-2h-4z" /></svg>
+                Lanjut
+              </button>
+            </div>
+          </div>
+          <canvas id="confettiCanvas" style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Verify -->
+    <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+      <div id="verifyModal" class="modal" aria-hidden="true">
+        <header>
+          <h2 id="verifyTitle" class="heading" style="font-size: 24px">🔐 Masukkan Kode</h2>
+          <button id="closeModalBtn" class="btn" aria-label="Tutup modal" style="min-height: 40px; padding: 0.5rem 0.8rem; font-size: 14px">✕</button>
+        </header>
+        <p style="margin: 0.5rem 0 1.5rem; font-size: 16px; opacity: 0.8">ketik angka tanggal lahir cecee 🔑</p>
+        <div class="input-wrapper">
+          <input id="codeInput" class="input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-describedby="err" placeholder="••••••" />
+        </div>
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
+        <div style="margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end">
+          <button id="verifyBtn" class="btn">✨ Verifikasi</button>
+        </div>
+        <p style="margin-top: 12px; font-size: 12px; opacity: 0.7">tanggal lahir/bulan/tahun</p>
+      </div>
+    </div>
+
+    <!-- Content target -->
+    <main id="content" class="hidden"></main>
+
+    <!-- Lightbox host (mounted with content) -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" aria-label="Tampilan gambar penuh">
+      <button id="lightboxClose" class="btn" style="position: absolute; top: 20px; right: 20px">Tutup</button>
+      <img id="lightboxImg" alt="" />
+    </div>
+
+    <!-- Content Template: only injected after correct code -->
+    <template id="contentTpl">
+      <div class="container">
+        <section class="section">
+          <article class="card" style="padding: 16px">
+            <div style="display: grid; gap: 12px; grid-template-columns: 1fr">
+              <div class="photo-hero">
+                <picture>
+                  <source srcset="assets/img/1.webp" type="image/webp" />
+                  <img src="assets/img/1.jpg" alt="Foto utama" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <div>
+                <h2 class="heading" style="margin: 0.2rem 0">Selamat ulang tahun, Sayangku 💕</h2>
+                <p style="margin: 0; font-size: 18px; line-height: 1.6">Terima kasih sudah jadi cahaya paling lembut di hidupku. Semoga setiap langkahmu manis, lucu, dan penuh kejutan baik ✨</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="section">
+          <h2 class="heading">💌</h2>
+          <div class="card" style="padding: 20px">
+            <div class="pill">🎂 Selamat ulang tahun sayangg! Semoga setiap langkahmu diselimuti bahagia</div>
+            <div class="pill">💖 Terima kasih sudah jadi cahaya paling lembut di hatiku</div>
+            <div class="pill">🌹 Aku rela dipenjara seumur hidup, asalkan tuduhannya mencuri hatimu 😜</div>
+            <div class="pill">🏠 Kamu itu rumah tempat hati akuu, selalu ingin kembali</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <h2 class="heading" style="margin: 0">📸 Galeri Foto gemoiii</h2>
+            <small style="opacity: 0.7; font-weight: 500"> 💕 </small>
+          </div>
+          <div class="grid-cards" style="margin-top: 12px">
+            <article class="card" role="figure" aria-label="Tawa kamu">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/ftawalmain.webp" type="image/webp" />
+                  <img src="assets/img/ftawalmain.jpg" alt="Tawa kamu" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">foto kita awal bgt bgt mayinn</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Jalan sore">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/fthbsmnri.webp" type="image/webp" />
+                  <img src="assets/img/fthbsmnri.jpg" alt="Jalan sore" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">foto barengg sesudah kamu menarii di sekula</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kopi manis">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/ftldrseminggu.webp" type="image/webp" />
+                  <img src="assets/img/ftldrseminggu.jpg" alt="Kopi manis" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">ldr-an seminggu aku tinggal ke jogja🤪</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Selfie gemas">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/temanimenari.webp" type="image/webp" />
+                  <img src="assets/img/temanimenari.jpg" alt="Selfie gemas" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">🙀🙀🙀</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Makan enak">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/mainterjauh.webp" type="image/webp" />
+                  <img src="assets/img/mainterjauh.jpg" alt="Makan enak" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">inii tempat main terjauh kitaa, sayang bgt kita ngga foto berdua 🥲</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Liburan tipis">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/ragunan.webp" type="image/webp" />
+                  <img src="assets/img/ragunan.jpg" alt="Liburan tipis" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">katanya sie mau ambil foto untuk nugass, tapi hasil jepretannya tida jadi terpakai</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kenangan 1">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/temanibocilngegame.webp" type="image/webp" />
+                  <img src="assets/img/temanibocilngegame.jpg" alt="Kenangan 1" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">temani bocil ngegame</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kenangan 2">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/mokel.webp" type="image/webp" />
+                  <img src="assets/img/mokel.jpg" alt="Kenangan 2" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">orank orank pada puasa kita mala minum kopi sambil lihat rusa</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kenangan 3">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/gemas.webp" type="image/webp" />
+                  <img src="assets/img/gemas.jpg" alt="Kenangan 3" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">maskeran barengg</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kenangan 4">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/cantik.webp" type="image/webp" />
+                  <img src="assets/img/cantik.jpg" alt="Kenangan 4" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">😍😍😍</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kenangan 5">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/antarbocil.webp" type="image/webp" />
+                  <img src="assets/img/antarbocil.jpg" alt="Kenangan 5" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">antar bocil mwu menari</div>
+            </article>
+
+            <article class="card" role="figure" aria-label="Kenangan 6">
+              <div class="photo" data-lightbox>
+                <picture>
+                  <source srcset="assets/img/gemasbanget.webp" type="image/webp" />
+                  <img src="assets/img/gemasbanget.jpg" alt="Kenangan 6" />
+                </picture>
+                <div class="meta">
+                  <span class="badge"></span>
+                  <span class="badge">♥</span>
+                </div>
+              </div>
+              <div class="caption">gemasss bangettt🥰</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="heading">💝</h2>
+          <div class="card" style="padding: 24px; text-align: center">
+            <div style="font-size: 18px; line-height: 1.8; margin-bottom: 20px">
+              <p style="margin: 0 0 16px; font-weight: 600; color: var(--accent)">✨ Untuk Ceceee tersayanggg ✨</p>
+              <p style="margin: 0 0 12px">Setiap hari bersamamu adalah hadiah terindah yang pernah kuterima. Kamu membuat hidupku penuh warna dan kebahagiaan.</p>
+              <p style="margin: 0 0 12px">
+                Kehadiranmu adalah melodi terindah dalam simfoni hidupku. Selamat ulang tahun, gemoikuu. Semoga di usiamu yang baru ini, setiap langkahmu dipenuhi berkah, tawa, dan cinta yang tak terhingga. Semoga tahun ini membawamu pada
+                puncak kebahagiaan dan terkabulnya semua doa rahasiamu, sehingga hari-harimu selalu penuh keajaiban.
+              </p>
+              <p style="margin: 0; font-weight: 600; color: var(--accent)">Selamat ulang tahun, sayang! 🎂💕</p>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 12px; margin-top: 20px">
+              <span style="font-size: 24px">🎈</span>
+              <span style="font-size: 24px">🎉</span>
+              <span style="font-size: 24px">🎁</span>
+              <span style="font-size: 24px">💖</span>
+              <span style="font-size: 24px">✨</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="heading">⏳ 02 November 2025</h2>
+          <div class="countwrap">
+            <div class="countpill">
+              <div class="num" data-cd-days>0</div>
+              <div>hari</div>
+            </div>
+            <div class="countpill">
+              <div class="num" data-cd-hours>00</div>
+              <div>jam</div>
+            </div>
+            <div class="countpill">
+              <div class="num" data-cd-min>00</div>
+              <div>menit</div>
+            </div>
+            <div class="countpill">
+              <div class="num" data-cd-sec>00</div>
+              <div>detik</div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="section" style="text-align: center; opacity: 0.8; font-weight: 500"></footer>
+      </div>
+    </template>
+
+    <script type="module" src="assets/js/main.js" defer></script>
+  </body>
+</html>
